@@ -1,0 +1,154 @@
+* {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    margin: 0;
+    background: #f1f8e9;
+}
+
+/* Header */
+.header {
+    background: #2e7d32;
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    width: 60px;
+    margin-right: 20px;
+}
+
+/* Form Box */
+.form-container {
+    max-width: 600px;
+    background: white;
+    margin: 40px auto;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #4caf50;
+}
+
+/* Buttons */
+.button-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+button {
+    flex: 1;
+    padding: 12px;
+    background: linear-gradient(90deg, #43a047, #66bb6a);
+    border: none;
+    color: white;
+    font-size: 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+/* Receipt */
+.receipt {
+    display: none;
+    width: 300px;
+    margin: auto;
+    padding: 20px;
+    border: 1px dashed #000;
+    font-size: 14px;
+}
+
+.receipt h2 {
+    text-align: center;
+}
+
+.thanks {
+    text-align: center;
+    margin-top: 15px;
+    font-weight: bold;
+}
+button {
+    background: linear-gradient(90deg, #43a047, #66bb6a);
+    position: relative;
+    overflow: hidden;
+}
+table th {
+    position: sticky;
+    top: 0;
+}
+
+table tr:hover {
+    background: #e8f5e9;
+}
+@media (max-width: 768px) {
+
+    .summary {
+        flex-direction: column;
+    }
+
+    table {
+        font-size: 13px;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+}
+
+button::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255,255,255,0.3);
+    transition: 0.4s;
+}
+
+button:hover::after {
+    left: 0;
+}
+
+/* Print only receipt */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    .receipt, .receipt * {
+        visibility: visible;
+    }
+    .receipt {
+        display: block;
+        position: absolute;
+        top: 0;
+        left: 0;
+    }
+}

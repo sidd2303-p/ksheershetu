@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <title>किसान रिकॉर्ड | Ksheershetu</title>
+    <link rel="stylesheet" href="farmer_records.css">
+</head>
+<body>
+
+<header class="header">
+    <img src="logo.jpeg" class="logo">
+    <h1>किसान दूध रिकॉर्ड (एजेंट)</h1>
+</header>
+
+<div class="report-container">
+
+    <!-- Filters -->
+    <div class="filters">
+        <label>शिफ्ट:</label>
+        <select id="shiftFilter">
+            <option value="all">सभी</option>
+            <option value="Morning">सुबह</option>
+            <option value="Evening">शाम</option>
+        </select>
+
+        <label>तारीख:</label>
+        <input type="date" id="dateFilter">
+
+        <button onclick="applyFilter()">फ़िल्टर करें</button>
+        <button onclick="resetFilter()">रीसेट</button>
+    </div>
+
+    <!-- Summary -->
+    <div class="summary">
+        कुल दूध: <span id="totalMilk">0</span> लीटर |
+        कुल भुगतान: ₹<span id="totalAmount">0</span>
+    </div>
+
+    <!-- Table -->
+    <table id="recordsTable">
+        <thead>
+            <tr>
+                <th>नाम</th>
+                <th>मोबाइल</th>
+                <th>गाँव</th>
+                <th>तारीख</th>
+                <th>शिफ्ट</th>
+                <th>दूध</th>
+                <th>फैट</th>
+                <th>राशि</th>
+                <th>एक्शन</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <!-- Actions -->
+    <div class="actions">
+        <button onclick="window.print()">रिपोर्ट प्रिंट करें</button>
+    </div>
+
+</div>
+
+<script src="farmer_records.js"></script>
+</body>
+</html>

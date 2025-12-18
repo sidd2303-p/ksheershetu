@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <title>किसान दूध एंट्री | Ksheershetu</title>
+    <link rel="stylesheet" href="farmer_form.css">
+</head>
+<body>
+    <!-- Page Loader -->
+<div id="loader">
+    <div class="spinner"></div>
+    <p>लोड हो रहा है...</p>
+</div>
+
+
+<!-- Header -->
+<header class="header">
+    <img src="logo.jpeg" alt="Ksheershetu Logo" class="logo">
+    <h1>किसान दूध एंट्री फॉर्म</h1>
+</header>
+
+<!-- Form Container -->
+<div class="form-container">
+    <form id="milkForm">
+
+        <label>किसान का पूरा नाम</label>
+        <input type="text" id="name" required>
+
+        <label>मोबाइल नंबर</label>
+        <input type="tel" id="mobile" required>
+
+        <label>गाँव का नाम</label>
+        <input type="text" id="village" required>
+
+        <label>तारीख</label>
+        <input type="date" id="date" required>
+
+        <label>शिफ्ट</label>
+        <select id="shift" required>
+            <option value="">-- चुनें --</option>
+            <option value="Morning">सुबह</option>
+            <option value="Evening">शाम</option>
+        </select>
+
+        <label>दूध (लीटर में)</label>
+        <input type="number" id="milk" step="0.1" required>
+
+        <label>फैट रेट</label>
+        <input type="number" id="fat" step="0.1" required>
+
+        <label>कुल कीमत (₹)</label>
+        <input type="number" id="total" readonly>
+
+        <div class="button-group">
+            <button type="button" onclick="window.location.href='farmer_records.html'">
+                सभी किसान रिकॉर्ड देखें
+            </button>
+            <button type="button" onclick="saveEntry()">सेव करें</button>
+            <button type="button" onclick="printReceipt()">प्रिंट करें</button>
+        </div>
+
+    </form>
+</div>
+
+<!-- Receipt Section (Hidden) -->
+<div id="receipt" class="receipt">
+    <h2>दूध बिक्री रसीद</h2>
+
+    <p><strong>किसान नाम:</strong> <span id="rName"></span></p>
+    <p><strong>मोबाइल:</strong> <span id="rMobile"></span></p>
+    <p><strong>गाँव:</strong> <span id="rVillage"></span></p>
+    <p><strong>तारीख:</strong> <span id="rDate"></span></p>
+    <p><strong>शिफ्ट:</strong> <span id="rShift"></span></p>
+    <p><strong>दूध (लीटर):</strong> <span id="rMilk"></span></p>
+    <p><strong>फैट रेट:</strong> <span id="rFat"></span></p>
+    <p><strong>कुल राशि:</strong> ₹<span id="rTotal"></span></p>
+
+    <hr>
+    <p class="thanks">धन्यवाद – Ksheershetu</p>
+</div>
+
+<script src="farmer_form.js"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <title>किसान डैशबोर्ड | Ksheershetu</title>
+    <link rel="stylesheet" href="farmer_dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Page Loader -->
+<div id="loader">
+    <div class="spinner"></div>
+    <p>लोड हो रहा है...</p>
+</div>
+
+
+<header class="header">
+    <img src="logo.jpeg" class="logo">
+    <h1>किसान डैशबोर्ड</h1>
+</header>
+
+<div class="dashboard-container">
+
+    <!-- Profile -->
+    <div class="profile">
+        <h2 id="welcomeMsg"></h2>
+        <p><strong>मोबाइल:</strong> <span id="profileMobile"></span></p>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters">
+        <label>तारीख:</label>
+        <input type="date" id="filterDate">
+
+        <label>महीना:</label>
+        <input type="month" id="filterMonth">
+
+        <button onclick="applyFilter()">फ़िल्टर</button>
+        <button onclick="resetFilter()">रीसेट</button>
+    </div>
+
+    <!-- Summary -->
+    <div class="summary">
+        <div class="card">
+            <h3>कुल दूध (लीटर)</h3>
+            <p id="totalMilk">0</p>
+        </div>
+        <div class="card">
+            <h3>कुल आय (₹)</h3>
+            <p id="totalAmount">0</p>
+        </div>
+    </div>
+
+    <!-- Chart -->
+    <canvas id="incomeChart" height="100"></canvas>
+
+    <!-- Records Table -->
+    <h3>दूध बिक्री विवरण</h3>
+    <table id="recordsTable">
+        <thead>
+            <tr>
+                <th>तारीख</th>
+                <th>शिफ्ट</th>
+                <th>दूध</th>
+                <th>फैट</th>
+                <th>राशि</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <!-- Actions -->
+    <div class="actions">
+        <button onclick="printBankReport()">बैंक रिपोर्ट (PDF)</button>
+        <button class="logout" onclick="logout()">लॉगआउट</button>
+    </div>
+
+</div>
+
+<!-- BANK REPORT (HIDDEN) -->
+<div id="bankReport" class="bank-report">
+    <h2>आय प्रमाण पत्र (Dairy Income Statement)</h2>
+
+    <p><strong>परियोजना:</strong> Ksheershetu</p>
+    <p><strong>किसान का नाम:</strong> <span id="bName"></span></p>
+    <p><strong>मोबाइल नंबर:</strong> <span id="bMobile"></span></p>
+
+    <hr>
+
+    <p><strong>कुल दूध उत्पादन:</strong> <span id="bMilk"></span> लीटर</p>
+    <p><strong>कुल आय:</strong> ₹<span id="bAmount"></span></p>
+
+    <hr>
+
+    <p>
+        यह प्रमाणित किया जाता है कि उपरोक्त विवरण
+        Ksheershetu डिजिटल सिस्टम के अनुसार सही है।
+        यह रिपोर्ट बैंक / ऋण प्रक्रिया हेतु प्रस्तुत की जा सकती है।
+    </p>
+
+    <br><br>
+
+    <p>हस्ताक्षर (एजेंट): ____________________</p>
+    <p>दिनांक: ____________________</p>
+
+    <p style="text-align:center; margin-top:20px;">
+        धन्यवाद – Ksheershetu
+    </p>
+</div>
+
+<script src="farmer_dashboard.js"></script>
+</body>
+</html>

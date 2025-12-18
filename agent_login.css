@@ -1,0 +1,192 @@
+:root {
+    --primary: #2e7d32;
+    --secondary: #4caf50;
+    --bg-light: #f1f8e9;
+    --card-bg: #ffffff;
+    --text-dark: #333;
+}
+
+body {
+    background: var(--bg-light);
+    color: var(--text-dark);
+}
+.header {
+    background: linear-gradient(135deg, #2e7d32, #4caf50);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.header h1 {
+    letter-spacing: 1px;
+}
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+button {
+    background: linear-gradient(90deg, #43a047, #66bb6a);
+    position: relative;
+    overflow: hidden;
+}
+table th {
+    position: sticky;
+    top: 0;
+}
+
+table tr:hover {
+    background: #e8f5e9;
+}
+@media (max-width: 768px) {
+
+    .summary {
+        flex-direction: column;
+    }
+
+    table {
+        font-size: 13px;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+}
+
+button::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255,255,255,0.3);
+    transition: 0.4s;
+}
+
+button:hover::after {
+    left: 0;
+}
+
+* {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    height: 100vh;
+    margin: 0;
+    background: linear-gradient(120deg, #c8e6c9, #f1f8e9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Main Box */
+.login-container {
+    width: 850px;
+    height: 420px;
+    background: white;
+    display: flex;
+    border-radius: 15px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    overflow: hidden;
+}
+
+/* Logo Section */
+.logo-section {
+    width: 45%;
+    background: linear-gradient(135deg, #2e7d32, #66bb6a);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    animation: slideIn 1.5s ease;
+}
+
+.logo-img {
+    width: 160px;
+    height: auto;
+    animation: float 2.5s ease-in-out infinite;
+    filter: drop-shadow(0 5px 10px rgba(0,0,0,0.3));
+}
+
+
+
+.tagline {
+    margin-top: 10px;
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* Login Form Section */
+.form-section {
+    width: 55%;
+    padding: 50px;
+}
+
+.form-section h2 {
+    margin-bottom: 30px;
+    color: #2e7d32;
+}
+
+.form-section input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+}
+
+.form-section input:focus {
+    outline: none;
+    border-color: #4caf50;
+}
+
+/* Button */
+.form-section button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(90deg, #43a047, #66bb6a);
+    border: none;
+    color: white;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.form-section button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* Farmer Link */
+.farmer-link {
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.farmer-link a {
+    color: #2e7d32;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.farmer-link a:hover {
+    text-decoration: underline;
+}
+
+/* Animations */
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes slideIn {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(0); }
+}
